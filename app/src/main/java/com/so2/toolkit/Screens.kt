@@ -471,11 +471,11 @@ fun ScreenScreen(s: ToolkitState, scroll: ScrollState) {
             if (s.aspectIdx == 5) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     FieldBox(
-                        "Ширина W", s.customW, { s.setCustomW(it) },
+                        "Ширина W", s.customW, { s.updateCustomW(it) },
                         Modifier.weight(1f), hint = "1920", keyboard = KeyboardType.Number
                     )
                     FieldBox(
-                        "Высота H", s.customH, { s.setCustomH(it) },
+                        "Высота H", s.customH, { s.updateCustomH(it) },
                         Modifier.weight(1f), hint = "1080", keyboard = KeyboardType.Number
                     )
                 }
@@ -515,7 +515,7 @@ fun ScreenScreen(s: ToolkitState, scroll: ScrollState) {
 
         SectionCard(Icons.Rounded.Tune, "Плотность (DPI)") {
             FieldBox(
-                "DPI (120–800)", s.dpiText, { s.setDpiText(it) },
+                "DPI (120–800)", s.dpiText, { s.updateDpiText(it) },
                 Modifier.fillMaxWidth(), hint = "420", keyboard = KeyboardType.Number
             )
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -539,7 +539,7 @@ fun TouchScreen(s: ToolkitState, scroll: ScrollState) {
 
         SectionCard(Icons.Rounded.TouchApp, "Касания") {
             XSlider("Скорость указателя", "${s.pointerSpeed}", s.pointerSpeed, -7, 7) { s.setPointer(it) }
-            XSlider("Долгое нажатие (обычно 400)", "${s.longPress} мс", s.longPress, 150, 800) { s.setLongPress(it) }
+            XSlider("Долгое нажатие (обычно 400)", "${s.longPress} мс", s.longPress, 150, 800) { s.updateLongPress(it) }
             Txt("Скорость анимаций", 16, FontWeight.Medium, p.textSub)
             ChipGroup(Opts.animNames, s.animIdx) { s.setAnim(it) }
             ToggleRow(
@@ -547,7 +547,7 @@ fun TouchScreen(s: ToolkitState, scroll: ScrollState) {
                 "Игровой режим Performance",
                 "Для Standoff 2",
                 s.gameMode
-            ) { s.setGameMode(it) }
+            ) { s.updateGameMode(it) }
             BigButton(
                 "Применить отклик",
                 Modifier.fillMaxWidth(),
@@ -593,7 +593,7 @@ fun SettingsScreen(s: ToolkitState, scroll: ScrollState) {
                 "Вибрация",
                 "Отклик на нажатия и результат",
                 s.vibration
-            ) { s.setVibration(it) }
+            ) { s.updateVibration(it) }
             Spacer(Modifier.height(16.dp))
             Divider()
             Spacer(Modifier.height(16.dp))
@@ -606,7 +606,7 @@ fun SettingsScreen(s: ToolkitState, scroll: ScrollState) {
                 }
             }
             Spacer(Modifier.height(14.dp))
-            Segmented(listOf("Авто", "Светлая", "Тёмная"), s.themeMode) { s.setThemeMode(it) }
+            Segmented(listOf("Авто", "Светлая", "Тёмная"), s.themeMode) { s.updateThemeMode(it) }
             Spacer(Modifier.height(16.dp))
             Divider()
             Spacer(Modifier.height(16.dp))

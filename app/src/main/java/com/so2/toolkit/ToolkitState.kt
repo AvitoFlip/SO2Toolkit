@@ -70,7 +70,7 @@ class ToolkitState(private val act: ComponentActivity) {
     var vibration by mutableStateOf(prefs.getBoolean("ui_vibe", true))
         private set
 
-    fun setThemeMode(i: Int) {
+    fun updateThemeMode(i: Int) {
         themeMode = i
         prefs.edit().putInt("ui_theme", i).apply()
     }
@@ -80,7 +80,7 @@ class ToolkitState(private val act: ComponentActivity) {
         prefs.edit().putInt("ui_accent", i).apply()
     }
 
-    fun setVibration(on: Boolean) {
+    fun updateVibration(on: Boolean) {
         vibration = on
         prefs.edit().putBoolean("ui_vibe", on).apply()
     }
@@ -364,17 +364,17 @@ class ToolkitState(private val act: ComponentActivity) {
         prefs.edit().putInt("res_scale", v).apply()
     }
 
-    fun setCustomW(s: String) {
+    fun updateCustomW(s: String) {
         customW = s.filter { it.isDigit() }.take(5)
         prefs.edit().putString("res_w", customW).apply()
     }
 
-    fun setCustomH(s: String) {
+    fun updateCustomH(s: String) {
         customH = s.filter { it.isDigit() }.take(5)
         prefs.edit().putString("res_h", customH).apply()
     }
 
-    fun setDpiText(s: String) {
+    fun updateDpiText(s: String) {
         dpiText = s.filter { it.isDigit() }.take(4)
         prefs.edit().putString("res_dpi", dpiText).apply()
     }
@@ -472,7 +472,7 @@ class ToolkitState(private val act: ComponentActivity) {
         prefs.edit().putInt("t_pointer", v).apply()
     }
 
-    fun setLongPress(v: Int) {
+    fun updateLongPress(v: Int) {
         longPress = v
         prefs.edit().putInt("t_longpress", v).apply()
     }
@@ -482,7 +482,7 @@ class ToolkitState(private val act: ComponentActivity) {
         prefs.edit().putInt("t_anim", i).apply()
     }
 
-    fun setGameMode(on: Boolean) {
+    fun updateGameMode(on: Boolean) {
         gameMode = on
         prefs.edit().putBoolean("t_game", on).apply()
     }
